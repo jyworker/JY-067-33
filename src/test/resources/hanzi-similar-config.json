@@ -1,0 +1,61 @@
+{
+  "bihuashu": {
+    "rate": 2.0,
+    "data": {
+      "dataPath": "/nlp/bihuashu_2w.txt",
+      "dataClass": "com.github.houbb.nlp.hanzi.similar.support.data.ConfigurableBihuashuData"
+    },
+    "similar": {
+      "similarClass": "com.github.houbb.nlp.hanzi.similar.support.similar.BihuashuSimilar"
+    }
+  },
+  "jiegou": {
+    "rate": 10.0,
+    "data": {
+      "dataPath": "/nlp/hanzijiegou_2w.txt",
+      "dataClass": "com.github.houbb.nlp.hanzi.similar.support.data.ConfigurableStringData"
+    },
+    "similar": {
+      "similarClass": "com.github.houbb.nlp.hanzi.similar.support.similar.JiegouSimilar"
+    }
+  },
+  "bushou": {
+    "rate": 6.0,
+    "data": {
+      "dataPath": "/nlp/pianpangbushou_2w.txt",
+      "dataClass": "com.github.houbb.nlp.hanzi.similar.support.data.ConfigurableStringData"
+    },
+    "similar": {
+      "similarClass": "com.github.houbb.nlp.hanzi.similar.support.similar.BushouSimilar"
+    }
+  },
+  "sijiao": {
+    "rate": 8.0,
+    "data": {
+      "dataPath": "/nlp/sijiaobianma_2w.txt",
+      "dataClass": "com.github.houbb.nlp.hanzi.similar.support.data.ConfigurableStringData"
+    },
+    "similar": {
+      "similarClass": "com.github.houbb.nlp.hanzi.similar.support.similar.SijiaoSimilar"
+    }
+  },
+  "pinyin": {
+    "rate": 1.0,
+    "similarClass": "com.github.houbb.nlp.hanzi.similar.support.similar.PinyinSimilar"
+  },
+  "chaizi": {
+    "rate": 6.0,
+    "similarClass": "com.github.houbb.nlp.hanzi.similar.support.similar.ChaiziSimilar"
+  },
+  "hanziSimilar": {
+    "similarClass": "com.github.houbb.nlp.hanzi.similar.core.HanziSimilar"
+  },
+  "userDefineData": {
+    "dataPath": "/hanzi_similar_define.txt",
+    "dataClass": "com.github.houbb.nlp.hanzi.similar.support.data.ConfigurableUserDefineData"
+  },
+  "hanziSimilarListData": {
+    "dataPath": "/hanzi_similar_list.txt",
+    "dataClass": "com.github.houbb.nlp.hanzi.similar.core.ConfigurableHanziSimilarListData"
+  }
+}

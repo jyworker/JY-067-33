@@ -34,6 +34,7 @@
         <!--============================== OTHER ==============================-->
         <junit.version>4.13.1</junit.version>
         <apiguardian-api.version>1.0.0</apiguardian-api.version>
+        <jackson.version>2.12.7</jackson.version>
     </properties>
 
     <dependencyManagement>
@@ -71,6 +72,12 @@
                 <version>${apiguardian-api.version}</version>
                 <optional>true</optional>
             </dependency>
+
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-databind</artifactId>
+                <version>${jackson.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -101,6 +108,11 @@
         <dependency>
             <groupId>org.apiguardian</groupId>
             <artifactId>apiguardian-api</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
         </dependency>
     </dependencies>
 

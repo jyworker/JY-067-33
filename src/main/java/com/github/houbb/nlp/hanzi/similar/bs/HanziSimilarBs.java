@@ -7,6 +7,7 @@ import com.github.houbb.nlp.hanzi.similar.api.IHanziData;
 import com.github.houbb.nlp.hanzi.similar.api.IHanziSimilar;
 import com.github.houbb.nlp.hanzi.similar.api.IHanziSimilarContext;
 import com.github.houbb.nlp.hanzi.similar.api.IHanziSimilarListData;
+import com.github.houbb.nlp.hanzi.similar.config.HanziSimilarConfigLoader;
 import com.github.houbb.nlp.hanzi.similar.constant.HanziSimilarRateConst;
 import com.github.houbb.nlp.hanzi.similar.core.HanziSimilar;
 import com.github.houbb.nlp.hanzi.similar.core.HanziSimilarListDatas;
@@ -244,6 +245,18 @@ public final class HanziSimilarBs {
     public HanziSimilarBs init() {
         this.context = buildContext();
         return this;
+    }
+
+    /**
+     * 从 JSON 配置文件初始化
+     *
+     * @param jsonPath JSON 配置文件路径（支持 classpath 路径如 "classpath:config.json" 或文件系统路径）
+     * @return this
+     * @since 1.4.0
+     */
+    public HanziSimilarBs initFromJson(String jsonPath) {
+        HanziSimilarConfigLoader.applyConfig(this, jsonPath);
+        return init();
     }
 
     /**

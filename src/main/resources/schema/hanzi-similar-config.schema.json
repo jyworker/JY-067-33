@@ -1,0 +1,112 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/houbb/nlp-hanzi-similar/schema/hanzi-similar-config.schema.json",
+  "title": "HanziSimilar 配置",
+  "description": "汉字相似度计算的完整配置定义",
+  "type": "object",
+  "definitions": {
+    "dataConfig": {
+      "type": "object",
+      "description": "数据加载配置",
+      "properties": {
+        "dataPath": {
+          "type": "string",
+          "description": "数据文件路径（支持 classpath 路径如 '/nlp/data.txt' 或绝对路径）"
+        },
+        "dataClass": {
+          "type": "string",
+          "description": "数据实现类的完整类名，需实现 IHanziData 接口。如配置可动态路径请使用 Configurable 系列类。",
+          "examples": [
+            "com.github.houbb.nlp.hanzi.similar.support.data.ConfigurableBihuashuData",
+            "com.github.houbb.nlp.hanzi.similar.support.data.ConfigurableStringData",
+            "com.github.houbb.nlp.hanzi.similar.support.data.ConfigurableUserDefineData",
+            "com.github.houbb.nlp.hanzi.similar.core.ConfigurableHanziSimilarListData"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "similarConfig": {
+      "type": "object",
+      "description": "相似度算法配置",
+      "properties": {
+        "rate": {
+          "type": "number",
+          "minimum": 0,
+          "description": "该维度的权重占比，必须为非负数"
+        },
+        "similarClass": {
+          "type": "string",
+          "description": "相似度算法实现类的完整类名，需实现 IHanziSimilar 接口",
+          "examples": [
+            "com.github.houbb.nlp.hanzi.similar.support.similar.BihuashuSimilar",
+            "com.github.houbb.nlp.hanzi.similar.support.similar.JiegouSimilar",
+            "com.github.houbb.nlp.hanzi.similar.support.similar.BushouSimilar",
+            "com.github.houbb.nlp.hanzi.similar.support.similar.SijiaoSimilar",
+            "com.github.houbb.nlp.hanzi.similar.support.similar.PinyinSimilar",
+            "com.github.houbb.nlp.hanzi.similar.support.similar.ChaiziSimilar",
+            "com.github.houbb.nlp.hanzi.similar.core.HanziSimilar"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "dimensionConfig": {
+      "type": "object",
+      "description": "维度配置（包含数据、相似度算法和权重）",
+      "properties": {
+        "rate": {
+          "type": "number",
+          "minimum": 0,
+          "description": "该维度的权重占比，必须为非负数"
+        },
+        "data": {
+          "$ref": "#/definitions/dataConfig"
+        },
+        "similar": {
+          "$ref": "#/definitions/similarConfig"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "bihuashu": {
+      "$ref": "#/definitions/dimensionConfig",
+      "description": "笔画数维度配置"
+    },
+    "jiegou": {
+      "$ref": "#/definitions/dimensionConfig",
+      "description": "汉字结构维度配置"
+    },
+    "bushou": {
+      "$ref": "#/definitions/dimensionConfig",
+      "description": "部首维度配置"
+    },
+    "sijiao": {
+      "$ref": "#/definitions/dimensionConfig",
+      "description": "四角编码维度配置"
+    },
+    "pinyin": {
+      "$ref": "#/definitions/similarConfig",
+      "description": "拼音维度配置（无需额外数据）"
+    },
+    "chaizi": {
+      "$ref": "#/definitions/similarConfig",
+      "description": "拆字维度配置（无需额外数据）"
+    },
+    "hanziSimilar": {
+      "$ref": "#/definitions/similarConfig",
+      "description": "核心相似度聚合算法配置"
+    },
+    "userDefineData": {
+      "$ref": "#/definitions/dataConfig",
+      "description": "用户自定义相似度数据配置"
+    },
+    "hanziSimilarListData": {
+      "$ref": "#/definitions/dataConfig",
+      "description": "相似汉字列表数据配置"
+    }
+  },
+  "additionalProperties": false
+}
